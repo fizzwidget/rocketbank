@@ -109,7 +109,7 @@ end
 ------------------------------------------------------
 
 GFW_BankFrameMixin = CreateFromMixins(CallbackRegistryMixin);
-DeriveMixinMembers(GFW_BankFrameMixin, BankFrameMixin, {
+DeriveMixinMembers(GFW_BankFrameMixin, BankFrameBaseMixin, {
 	"UpdateWidthForSelectedTab",
 	"GetActiveBankType",
 })

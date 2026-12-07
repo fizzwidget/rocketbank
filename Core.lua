@@ -550,9 +550,6 @@ function T.UpdateDBForAllBags(includeBank)
 	local bankTabIDs = C_Bank.FetchPurchasedBankTabIDs(Enum.BankType.Character)
 	DB[T.Realm][T.Player].bags.last = #bankTabIDs > 0 and max(unpack(bankTabIDs)) or 0
 	
-	local warbandTabIDs = C_Bank.FetchPurchasedBankTabIDs(Enum.BankType.Account)
-	WB.bags.last = #warbandTabIDs > 0 and max(unpack(warbandTabIDs)) or 0
-	
 	if includeBank and T.BankIsOpen then
 		for _, bagID in pairs(bankTabIDs) do
 			T.UpdateDBForBag(bagID)	
@@ -567,6 +564,10 @@ function T.UpdateDBForAllBags(includeBank)
 			dbBag.link = tabData.name
 		end
 		
+		-- regenerate warband tabs, since their IDs might have changed across patches
+		local warbandTabIDs = C_Bank.FetchPurchasedBankTabIDs(Enum.BankType.Account)
+		WB.bags = {}
+		WB.bags.last = #warbandTabIDs > 0 and max(unpack(warbandTabIDs)) or 0
 		for _, bagID in pairs(warbandTabIDs) do
 			T.UpdateDBForBag(bagID)	
 		end
