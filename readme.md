@@ -29,6 +29,13 @@ Plus: With spare parts from official bank machinery (certified by the Undermine 
 
 ## Version History
 
+### v. 12.1.1 - 2026/12/07
+
+- Updated for WoW Patch 12.1.7:
+    - Fixed error on login & resulting empty Rocketbank UI
+    - Fixed duplicate (and stale from before WoW 12.1.7) warband bank tabs
+- Extra scanning of equipped items to reduce chance of inventory scanning as empty
+
 ### v. 12.1 - 2026/10/27
 
 - Updated TOC for WoW Patch 12.1.5
