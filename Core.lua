@@ -283,6 +283,7 @@ end
 function Events:BANKFRAME_OPENED()
 	T.BankIsOpen = true
 	T.UpdateDBForAllBags(true)
+	T.UpdateDBForInventory() -- extra just because we don't always catch it otherwise
 end
 
 function Events:BANKFRAME_CLOSED()
